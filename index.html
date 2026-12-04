@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIGO Café | حي الجامعة، المنصورة</title>
+<meta name="description" content="أوريجو كافيه في حي الجامعة بالمنصورة. قهوة فرنساوي وتركي، وافل وميني بان كيك وحلويات. فاتحين على طول، واطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Alexandria:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0e5a45;      /* لون اللوجو */
+  --green-deep:#0a3f31;
+  --linen:#e6dfd8;      /* خلفية اللوجو */
+  --paper:#f2ede7;
+  --espresso:#33241d;
+  --crema:#c8996a;
+  --muted:#7a6d64;
+  --line:rgba(51,36,29,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Alexandria',sans-serif;font-weight:300;background:var(--paper);color:var(--espresso);line-height:1.8;font-size:15.5px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h2{font-family:'Aref Ruqaa Ink',serif;font-weight:700;font-size:38px;line-height:1.5;color:var(--green-deep)}
+.lead{color:var(--muted);margin-top:8px;max-width:34em}
+
+/* شريط النسخة التجريبية */
+.trial{background:var(--espresso);color:var(--linen);font-size:13px;text-align:center;padding:7px 16px}
+
+/* البار */
+.bar{position:sticky;top:0;z-index:30;background:rgba(242,237,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.mark{display:flex;align-items:center;gap:8px;color:var(--green)}
+.mark b{font-family:'Bodoni Moda',serif;font-size:22px;letter-spacing:.2em}
+.bar a.wa{background:var(--green);color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px}
+
+/* الهيرو: الفنجان الساعة */
+.hero{background:var(--green);color:var(--paper);padding:44px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;justify-items:center;text-align:center}
+.cupclock{width:min(78vw,340px);aspect-ratio:1;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+.now{margin-top:18px;font-size:14px;color:rgba(242,237,231,.7)}
+.hero h1{font-family:'Aref Ruqaa Ink',serif;font-weight:700;font-size:clamp(36px,10vw,54px);line-height:1.45;margin-top:6px;max-width:12em}
+.hero p{color:rgba(242,237,231,.82);margin-top:10px;max-width:26em}
+.hero .go{margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--green-deep);
+  font-weight:600;padding:14px 28px;border-radius:999px;font-size:16px}
+.hand{transform-origin:200px 200px}
+@media (prefers-reduced-motion:no-preference){ .hand{transition:transform .9s cubic-bezier(.3,1.4,.5,1)} }
+
+/* المكان */
+.place{padding:72px 0 24px}
+.facts{margin-top:28px;display:grid;gap:0}
+.fact{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.fact:last-child{border-bottom:1px solid var(--line)}
+.fact svg{width:56px;height:56px}
+.fact h3{font-family:'Aref Ruqaa Ink',serif;font-size:24px;line-height:1.5;color:var(--espresso)}
+.fact p{color:var(--muted);font-size:15px}
+
+/* المنيو */
+.menu{padding:56px 0 40px}
+.tabs{position:sticky;top:60px;z-index:20;background:var(--paper);display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin-top:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--espresso);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--paper)}
+.cat{padding-top:22px;scroll-margin-top:130px}
+.cat h3{font-family:'Aref Ruqaa Ink',serif;font-size:28px;line-height:1.5;color:var(--green-deep);margin-bottom:4px}
+.cat .hint{font-size:13px;color:var(--muted);margin-bottom:8px}
+.item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px dotted rgba(51,36,29,.22)}
+.item .nm{flex:1;min-width:0}
+.item .nm b{font-weight:500;display:block}
+.item .nm small{color:var(--muted);font-size:13px}
+.item .pr{font-weight:600;white-space:nowrap;color:var(--espresso)}
+.sizes{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.sizes button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 10px;font-size:13px;color:var(--espresso)}
+.sizes button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:34px;height:34px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:20px;line-height:1}
+.step button.add{background:var(--green);color:#fff}
+.step span{min-width:18px;text-align:center;font-weight:600}
+.step .minus[hidden],.step span[hidden]{display:none}
+.more{margin-top:28px;background:var(--linen);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center}
+.more p{font-size:15px}
+.more a{color:var(--green);font-weight:600;white-space:nowrap}
+
+/* الزيارة */
+.visit{padding:56px 0 120px}
+.card{margin-top:22px;background:#fff;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.card .row{display:flex;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line);align-items:flex-start}
+.card .row:last-child{border:none}
+.card .row b{display:block}
+.card .row small{color:var(--muted)}
+.card .row .ic{flex:0 0 40px;height:40px;border-radius:50%;background:var(--linen);display:grid;place-items:center}
+.open{display:inline-block;margin-top:4px;background:#dfece6;color:var(--green);font-size:13px;font-weight:600;border-radius:999px;padding:1px 12px}
+.links{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.links a{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;background:#fff}
+
+footer{background:var(--green-deep);color:var(--linen);text-align:center;padding:36px 20px 110px;font-size:13px}
+footer b{display:block;font-family:'Bodoni Moda',serif;font-size:30px;letter-spacing:.2em;color:var(--paper)}
+
+/* زرار الطلب */
+.order{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;max-width:692px;margin:0 auto;background:#1f8f4e;color:#fff;
+  border:none;border-radius:18px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.order .sum{background:rgba(255,255,255,.18);border-radius:10px;padding:2px 10px}
+</style>
+</head>
+<body>
+
+<div class="trial">دي نسخة تجريبية معمولة لـ ORIGO عشان تشوفوا شكل موقعكم. الأسعار من المنيو بتاعكم، وأي حاجة تتعدل في دقايق.</div>
+
+<div class="bar"><div class="wrap">
+  <a class="mark" href="#top" aria-label="ORIGO">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g fill="#0e5a45">
+      <circle cx="32" cy="17" r="10"/><circle cx="20" cy="23" r="8"/><circle cx="44" cy="23" r="8"/><circle cx="14" cy="33" r="6"/><circle cx="50" cy="33" r="6"/><circle cx="26" cy="31" r="7"/><circle cx="38" cy="31" r="7"/>
+      <path d="M29.5 32h5v18c0 3 4 5 9 6H20.5c5-1 9-3 9-6z"/></g></svg>
+    <b>ORIGO</b>
+  </a>
+  <a class="wa" href="https://wa.me/201040405342" target="_blank" rel="noopener">واتساب</a>
+</div></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <svg class="cupclock" viewBox="0 0 400 400" role="img" aria-label="فنجان قهوة على شكل ساعة بيبين الوقت دلوقتي">
+      <defs>
+        <radialGradient id="coffee" cx="50%" cy="45%" r="55%">
+          <stop offset="0" stop-color="#9a6a45"/><stop offset=".55" stop-color="#6b4129"/><stop offset="1" stop-color="#3a2216"/>
+        </radialGradient>
+        <radialGradient id="crema" cx="50%" cy="50%" r="50%">
+          <stop offset=".6" stop-color="#c8996a" stop-opacity="0"/><stop offset="1" stop-color="#d9b48a" stop-opacity=".9"/>
+        </radialGradient>
+      </defs>
+      <!-- الطبق -->
+      <circle cx="200" cy="200" r="192" fill="#e6dfd8"/>
+      <circle cx="200" cy="200" r="176" fill="none" stroke="#d3c9bf" stroke-width="2"/>
+      <!-- ودن الفنجان -->
+      <rect x="318" y="182" width="66" height="36" rx="18" fill="#f7f3ee"/>
+      <!-- الفنجان -->
+      <circle cx="200" cy="200" r="138" fill="#f7f3ee"/>
+      <circle cx="200" cy="200" r="120" fill="url(#coffee)"/>
+      <circle cx="200" cy="200" r="120" fill="url(#crema)"/>
+      <!-- علامات الساعات -->
+      <g fill="#f2ede7" font-family="Bodoni Moda,serif" font-size="22" font-weight="700" text-anchor="middle">
+        <text x="200" y="110">12</text><text x="292" y="208">3</text><text x="200" y="306">6</text><text x="108" y="208">9</text>
+      </g>
+      <g stroke="#e9d3b8" stroke-width="3" stroke-linecap="round" opacity=".55" id="ticks"></g>
+      <!-- العقارب -->
+      <g class="hand" id="hHour"><rect x="196" y="140" width="8" height="66" rx="4" fill="#f2ede7"/></g>
+      <g class="hand" id="hMin"><rect x="198" y="104" width="4" height="102" rx="2" fill="#f2ede7"/></g>
+      <circle cx="200" cy="200" r="8" fill="#0e5a45" stroke="#f2ede7" stroke-width="3"/>
+    </svg>
+
+    <p class="now" id="now">الساعة دلوقتي في المنصورة</p>
+    <h1 id="line">فنجان يظبطك قبل الشغل</h1>
+    <p id="sub">إحنا فاتحين على طول في حي الجامعة. تعالى في الوقت اللي يريحك، والقهوة جاهزة.</p>
+    <a class="go" href="#menu">شوف المنيو واطلب</a>
+  </div>
+</header>
+
+<section class="place">
+  <div class="wrap">
+    <h2>قعدة هادية في نص الزحمة</h2>
+    <p class="lead">المكان واسع ونضيف، فيه كراسي مريحة وإضاءة هادية. تقعد تشتغل أو تذاكر أو تتكلم مع حد بتحبه وانت مرتاح.</p>
+
+    <div class="facts">
+      <div class="fact">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e6dfd8"/>
+          <path d="M16 24h20v8a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#0e5a45"/><path d="M36 26h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#0e5a45" stroke-width="3"/>
+          <path d="M22 14c-2 3 2 4 0 7M29 14c-2 3 2 4 0 7" stroke="#c8996a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <div><h3>قهوتنا تعرفها من ريحتها</h3><p>القهوة الفرنساوي بتتعمل على مهلها، والتركي سادة أو محوج زي ما بتحبه.</p></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e6dfd8"/>
+          <rect x="15" y="16" width="26" height="24" rx="3" fill="#fff" stroke="#33241d" stroke-width="2"/><path d="M20 23h16M20 28h16M20 33h10" stroke="#0e5a45" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><h3>صحصح للمذاكرة</h3><p>هات اللاب أو الكشكول واقعد براحتك، والقهوة تيجي لحد عندك.</p></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e6dfd8"/>
+          <rect x="13" y="18" width="30" height="20" rx="3" fill="#0e5a45"/><path d="M13 24h30M13 30h30M23 18v20M33 18v20" stroke="#c8996a" stroke-width="2"/></svg>
+        <div><h3>وافل وبان كيك وحلو</h3><p>وافل بالنوتيلا أو اللوتس، وميني بان كيك بالعدد اللي يكفي القعدة.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>المنيو</h2>
+    <p class="lead">اختار اللي نفسك فيه، وفي الآخر دوس على الزرار الأخضر والطلب يتبعت لنا على واتساب.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="cats"></div>
+
+    <div class="more">
+      <p>عندنا كمان بيتزا وباستا وعروض بتتغير كل فترة.</p>
+      <a href="https://wa.me/201040405342?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%B9%D9%86%D8%AF%D9%83%D9%85" target="_blank" rel="noopener">اسأل على العروض</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2>مستنيينك</h2>
+    <div class="card">
+      <div class="row">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e5a45" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <div><b>شارع جيهان، حي الجامعة</b><small>جنب مول الجامعة بلازا، المنصورة</small><br>
+        <a href="https://www.google.com/maps/search/?api=1&query=31.0373775,31.3610671" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;font-size:14px">افتح اللوكيشن على الخريطة</a></div>
+      </div>
+      <div class="row">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e5a45" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>مواعيدنا</b><span class="open">فاتحين 24 ساعة</span></div>
+      </div>
+      <div class="row">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e5a45" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+        <div><b><a href="tel:01040405342" dir="ltr">010 4040 5342</a></b><small>اتصال أو واتساب</small></div>
+      </div>
+    </div>
+    <div class="links">
+      <a href="https://wa.me/201040405342" target="_blank" rel="noopener">واتساب</a>
+      <a href="https://www.instagram.com/origoegypt" target="_blank" rel="noopener">إنستجرام</a>
+      <a href="https://www.facebook.com/Origoegypt" target="_blank" rel="noopener">فيسبوك</a>
+    </div>
+  </div>
+</section>
+
+<footer><b>ORIGO</b>Our roasting art for you</footer>
+
+<button class="order" id="order" type="button">
+  <span id="orderTxt">اطلب على واتساب</span><span class="sum" id="orderSum" hidden></span>
+</button>
+
+<script>
+const WA = "201040405342";
+const MENU = [
+  {id:"coffee", name:"قهوة تركي وفرنساوي", items:[
+    {n:"قهوة تركي سادة", p:20},
+    {n:"قهوة تركي سادة دبل", p:35},
+    {n:"قهوة تركي محوج", p:25},
+    {n:"قهوة تركي محوج دبل", p:45},
+    {n:"قهوة فرنساوي", p:45},
+    {n:"قهوة فرنساوي نوتيلا", p:45},
+    {n:"قهوة فرنساوي بالنكهات", p:55},
+  ]},
+  {id:"waffle", name:"الوافل", items:[
+    {n:"وافل نوتيلا", p:100},
+    {n:"وافل لوتس", p:110},
+    {n:"وافل بستاشيو", p:120},
+    {n:"وافل ميكس", d:"محشي نوتيلا وشوكولاتة", p:130},
+    {n:"وافل فواكه", p:130},
+    {n:"وافل آيس كريم", p:120},
+    {n:"أوريو وافل", p:140},
+  ]},
+  {id:"mini", name:"ميني بان كيك", hint:"اختار العدد: 12 أو 16 أو 20 حتة", items:[
+    {n:"نوتيلا", s:[80,120,150]},
+    {n:"وايت شوكولت", s:[80,120,150]},
+    {n:"كراميل", s:[80,120,150]},
+    {n:"أوريو", s:[80,120,150]},
+    {n:"لوتس", s:[90,130,160]},
+    {n:"بستاشيو", s:[90,130,160]},
+    {n:"كيندر", s:[95,140,165]},
+    {n:"ميكس", s:[100,140,170]},
+  ]},
+  {id:"dessert", name:"حلويات", items:[
+    {n:"سينابون", p:95},
+    {n:"مولتن كيك", p:90},
+    {n:"شوكولاتة كيك", p:85},
+    {n:"تشيز كيك", p:85},
+    {n:"أوريو مادنس", p:75},
+    {n:"لوتس مادنس", p:80},
+    {n:"بلوبيري مادنس", p:80},
+    {n:"بنانا سبليت", p:80},
+    {n:"فروت سالاد", p:70},
+    {n:"فروت سالاد بالآيس كريم", p:80},
+    {n:"آيس كريم", p:70},
+  ]},
+  {id:"extra", name:"إضافات", items:[
+    {n:"شوكولاتة زيادة", p:20},
+    {n:"كراميل زيادة", p:20},
+    {n:"مكسرات زيادة", p:30},
+    {n:"مارشميلو زيادة", p:30},
+  ]},
+];
+const SIZES = ["12 حتة","16 حتة","20 حتة"];
+
+const tabs = document.getElementById("tabs"), cats = document.getElementById("cats");
+const cart = {};           // key -> {name, price, qty}
+const chosen = {};         // mini item -> size index
+
+MENU.forEach((c,ci)=>{
+  const t = document.createElement("button");
+  t.type="button"; t.role="tab"; t.textContent=c.name; t.setAttribute("aria-selected", ci===0);
+  t.onclick=()=>document.getElementById("cat-"+c.id).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  tabs.appendChild(t);
+
+  const sec = document.createElement("div"); sec.className="cat"; sec.id="cat-"+c.id;
+  sec.innerHTML = `<h3>${c.name}</h3>${c.hint?`<p class="hint">${c.hint}</p>`:""}`;
+  c.items.forEach((it,ii)=>{
+    const id = c.id+"-"+ii;
+    const row = document.createElement("div"); row.className="item";
+    const priceTxt = it.s ? `${it.s[0]} جنيه` : `${it.p} جنيه`;
+    row.innerHTML = `
+      <div class="nm"><b>${c.id==="mini"?"ميني بان كيك "+it.n:it.n}</b>${it.d?`<small>${it.d}</small>`:""}
+        ${it.s?`<div class="sizes">${SIZES.map((s,si)=>`<button type="button" aria-pressed="${si===0}" data-si="${si}">${s}</button>`).join("")}</div>`:""}
+      </div>
+      <div class="pr" id="pr-${id}">${priceTxt}</div>
+      <div class="step">
+        <button type="button" class="minus" aria-label="شيل واحد" hidden>−</button>
+        <span hidden>0</span>
+        <button type="button" class="add" aria-label="زوّد واحد">+</button>
+      </div>`;
+    if(it.s){
+      chosen[id]=0;
+      row.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{
+        chosen[id]=+b.dataset.si;
+        row.querySelectorAll(".sizes button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+        document.getElementById("pr-"+id).textContent = it.s[chosen[id]]+" جنيه";
+        sync(row,id);
+      });
+    }
+    row.querySelector(".add").onclick=()=>change(row,id,it,c,1);
+    row.querySelector(".minus").onclick=()=>change(row,id,it,c,-1);
+    sec.appendChild(row);
+  });
+  cats.appendChild(sec);
+});
+
+function keyOf(id,it){ return it.s ? id+"@"+chosen[id] : id; }
+function change(row,id,it,c,d){
+  const k = keyOf(id,it);
+  const name = c.id==="mini" ? `ميني بان كيك ${it.n} (${SIZES[chosen[id]]})` : it.n;
+  const price = it.s ? it.s[chosen[id]] : it.p;
+  cart[k] = cart[k] || {name, price, qty:0};
+  cart[k].qty = Math.max(0, cart[k].qty + d);
+  if(!cart[k].qty) delete cart[k];
+  sync(row,id,it); total();
+}
+function sync(row,id){
+  const it = findItem(id);
+  const q = (cart[keyOf(id,it)]||{}).qty||0;
+  const span=row.querySelector(".step span"), minus=row.querySelector(".minus");
+  span.textContent=q; span.hidden=!q; minus.hidden=!q;
+}
+function findItem(id){ const [cid,ii]=id.split("-"); return MENU.find(c=>c.id===cid).items[+ii]; }
+function total(){
+  let n=0,t=0; Object.values(cart).forEach(x=>{n+=x.qty;t+=x.qty*x.price});
+  document.getElementById("orderTxt").textContent = n ? `ابعت الطلب على واتساب (${n})` : "اطلب على واتساب";
+  const s=document.getElementById("orderSum"); s.hidden=!n; s.textContent=t+" جنيه";
+}
+document.getElementById("order").onclick=()=>{
+  const lines = Object.values(cart).map(x=>`${x.qty} × ${x.name}`);
+  let msg = "أهلًا أوريجو،";
+  if(lines.length){
+    const t = Object.values(cart).reduce((a,x)=>a+x.qty*x.price,0);
+    msg += `\nعاوز أطلب:\n${lines.join("\n")}\nالإجمالي: ${t} جنيه`;
+  } else msg += " عاوز أسأل على حاجة.";
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+};
+
+// التاب اللي عليه الدور وانت بتسكرول
+const secs=[...document.querySelectorAll(".cat")];
+addEventListener("scroll",()=>{
+  let cur=0; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<160) cur=i; });
+  [...tabs.children].forEach((b,i)=>b.setAttribute("aria-selected", i===cur));
+},{passive:true});
+
+// الفنجان الساعة: الوقت في المنصورة والكلام بيتغير حسبه
+const ticks=document.getElementById("ticks");
+for(let i=0;i<12;i++){ if(i%3===0) continue;
+  const a=i*30*Math.PI/180, r1=104, r2=112;
+  const l=document.createElementNS("http://www.w3.org/2000/svg","line");
+  l.setAttribute("x1",200+r1*Math.sin(a)); l.setAttribute("y1",200-r1*Math.cos(a));
+  l.setAttribute("x2",200+r2*Math.sin(a)); l.setAttribute("y2",200-r2*Math.cos(a));
+  ticks.appendChild(l);
+}
+const MOODS = [
+  {from:5,  to:12, line:"فنجان يظبطك قبل الشغل", sub:"قهوة بعد الفطار وانت لسه بتفوق. إحنا فاتحين من بدري، ومن غير ما تستنى كتير."},
+  {from:12, to:18, line:"صحصح للمذاكرة", sub:"هات الكشكول أو اللاب وتعالى. قعدة هادية وقهوة تفوّقك لحد ما تخلّص."},
+  {from:18, to:29, line:"انت محتاج تروّق في آخر اليوم", sub:"اليوم كان طويل، وإحنا فاتحين على طول. تعالى اقعد براحتك واشرب حاجة تهديك."},
+];
+function tick(){
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const h=+parts.find(p=>p.type==="hour").value, m=+parts.find(p=>p.type==="minute").value;
+  document.getElementById("hHour").style.transform=`rotate(${(h%12)*30+m*.5}deg)`;
+  document.getElementById("hMin").style.transform=`rotate(${m*6}deg)`;
+  const hh = h<5 ? h+24 : h;
+  const mood = MOODS.find(x=>hh>=x.from && hh<x.to);
+  document.getElementById("line").textContent=mood.line;
+  document.getElementById("sub").textContent=mood.sub;
+  const disp = new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",hour:"numeric",minute:"2-digit"}).format(new Date());
+  document.getElementById("now").textContent=`الساعة دلوقتي ${disp} في المنصورة`;
+}
+tick(); setInterval(tick,20000);
+</script>
+</body>
+</html>
